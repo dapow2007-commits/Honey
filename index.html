@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honey Heart</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fdfdfd;
+            font-family: Arial, sans-serif; /* Una fuente limpia */
+        }
+
+        .main-container {
+            display: flex;
+            align-items: flex-end; /* Alinea el personaje abajo */
+            gap: 20px; /* Espacio entre el personaje y el corazón */
+        }
+
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            /* Opcional: para visualizar el área */
+            /* border: 1px solid #ccc; */
+        }
+
+        /* Estilo de los bloques de corazones (como en tu imagen) */
+        .heart-block {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            background: url("heart.png") no-repeat;
+            background-size: contain;
+            box-sizing: border-box;
+        }
+
+        /* Estilo para el personaje */
+        .character {
+            width: 100px; /* Ajusta el tamaño según tu imagen */
+            height: auto;
+        }
+
+        /* Estilo para el texto "honey" dentro de los corazones */
+        .honey-text {
+            position: absolute;
+            top: 50%; /* Centrado vertical relativo al contenedor */
+            left: 50%; /* Centrado horizontal relativo al contenedor */
+            transform: translate(-50%, -50%); /* Centrado perfecto */
+            font-size: 24px;
+            color: #ff4d6d; /* Un color rosa/rojo que combine */
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace; /* Opcional: toque de código */
+            background-color: rgba(255, 255, 255, 0.7); /* Fondo semi-transparente para legibilidad */
+            padding: 5px 10px;
+            border-radius: 10px;
+            z-index: 10; /* Asegura que esté por encima de los corazones */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <img src="tu-personaje.png" class="character" alt="personaje">
+
+        <div class="heart-container" id="heartContainer">
+            <span class="honey-text">honey</span>
+            </div>
+    </div>
+
+    <script>
+        // Coordenadas para formar la silueta del corazón (más relleno)
+        // Puedes ajustar estos números para cambiar la forma
+        const points = [
+            // Fila superior
+            {x:100, y:50}, {x:120, y:50}, {x:140, y:50},
+            {x:180, y:50}, {x:200, y:50}, {x:220, y:50},
+           
+            // Segunda fila
+            {x:80, y:70}, {x:100, y:70}, {x:120, y:70}, {x:140, y:70}, {x:160, y:70},
+            {x:180, y:70}, {x:200, y:70}, {x:220, y:70}, {x:240, y:70},
+
+            // Tercera fila (más ancha)
+            {x:60, y:90}, {x:80, y:90}, {x:100, y:90}, {x:120, y:90}, {x:140, y:90}, {x:160, y:90},
+            {x:180, y:90}, {x:200, y:90}, {x:220, y:90}, {x:240, y:90}, {x:260, y:90},
+
+            // Cuerpo hacia abajo
+            {x:60, y:110}, {x:80, y:110}, {x:100, y:110}, {x:120, y:110}, {x:140, y:110}, {x:160, y:110},
+            {x:180, y:110}, {x:200, y:110}, {x:220, y:110}, {x:240, y:110}, {x:260, y:110},
+           
+            {x:80, y:130}, {x:100, y:130}, {x:120, y:130}, {x:140, y:130}, {x:160, y:130},
+            {x:180, y:130}, {x:200, y:130}, {x:220, y:130}, {x:240, y:130},
+
+            {x:100, y:150}, {x:120, y:150}, {x:140, y:150}, {x:160, y:150},
+            {x:180, y:150}, {x:200, y:150}, {x:220, y:150},
+
+            {x:120, y:170}, {x:140, y:170}, {x:160, y:170}, {x:180, y:170}, {x:200, y:170},
+
+            // Punta
+            {x:140, y:190}, {x:160, y:190}, {x:180, y:190},
+            {x:160, y:210}
+        ];
+
+        const container = document.getElementById('heartContainer');
+
+        // Generar los divs de corazones
+        points.forEach(p => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-block';
+            heart.style.left = p.x + 'px';
+            heart.style.top = p.y + 'px';
+            container.appendChild(heart);
+        });
+    </script>
+</body>
+</html>
